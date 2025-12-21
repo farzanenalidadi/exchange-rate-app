@@ -204,7 +204,7 @@ GET /api/v1/rates?currencies=USD,EUR,GBP
 
 1. **Clone the repository:**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/farzanenalidadi/exchange-rate-app.git
    cd exchange-rate-app
    ```
 
