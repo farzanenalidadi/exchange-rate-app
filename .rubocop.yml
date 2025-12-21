@@ -1,0 +1,91 @@
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
+
+# If you want spec linting too, keep this + gem.
+require:
+  - rubocop-rspec
+
+AllCops:
+  Include:
+    - "spec/**/*.rb"
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  Exclude:
+    - "bin/**/*"
+    - "node_modules/**/*"
+    - "vendor/**/*"
+    - "tmp/**/*"
+    - "log/**/*"
+
+# -----------------------------
+# Formatting that RuboCop can fix automatically
+# -----------------------------
+
+Layout/LineLength:
+  Enabled: false
+
+# Removes extra blank lines (fixes your double-empty-line issues)
+Layout/EmptyLines:
+  Enabled: false
+
+Layout/MultilineMethodCallIndentation:
+  Enabled: true
+  EnforcedStyle: aligned
+
+Layout/LineEndStringConcatenationIndentation:
+  Enabled: false
+
+Layout/IndentationWidth:
+  Enabled: true
+  Width: 2
+
+# -----------------------------
+# Minimal “useful” style auto-fixes (not controversial)
+# -----------------------------
+Style/GuardClause:
+  Enabled: true
+
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+
+# -----------------------------
+# Specs
+# -----------------------------
+RSpec:
+  Enabled: true
+
+RSpec/ExampleLength:
+  Max: 25
+
+RSpec/MultipleExpectations:
+  Max: 4
+
+RSpec/NestedGroups:
+  Max: 3
+
+RSpec/LetSetup:
+  Enabled: false
+
+RSpec/AnyInstance:
+  Enabled: false
+
+# Allow more memoized helpers for complex test setups
+RSpec/MultipleMemoizedHelpers:
+  Max: 10
+
+# Allow indexed let statements (rate1, rate2, etc.)
+RSpec/IndexedLet:
+  Enabled: false
+
+# Allow iterated expectations (sometimes clearer than 'all')
+RSpec/IteratedExpectation:
+  Enabled: false
+
+# -----------------------------
+# Metrics noise
+# -----------------------------
+Metrics/BlockLength:
+  Enabled: false

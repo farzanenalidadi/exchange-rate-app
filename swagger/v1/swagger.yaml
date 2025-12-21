@@ -1,0 +1,23 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/api/v1/rates":
+    get:
+      summary: Returns exchange rates for given currencies
+      tags:
+      - ExchangeRates
+      parameters:
+      - name: currencies
+        in: query
+        description: Comma-separated list of currency codes
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: exchange rates returned
+servers:
+- url: http://127.0.0.1:3000
