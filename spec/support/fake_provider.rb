@@ -1,5 +1,6 @@
-class FakeProvider < ExchangeService::Provider::BaseProvider
+# frozen_string_literal: true
 
+class FakeProvider < ExchangeService::Provider::BaseProvider
   def initialize(url)
     super(url)
   end
@@ -10,11 +11,9 @@ class FakeProvider < ExchangeService::Provider::BaseProvider
       rates: {}
     }
   end
-
 end
 
 class TestProvider < ExchangeService::Provider::BaseProvider
-
   def initialize(url)
     super(url)
   end
@@ -28,5 +27,4 @@ class TestProvider < ExchangeService::Provider::BaseProvider
       rates: resp
     }
   end
-
 end

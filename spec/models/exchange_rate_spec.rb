@@ -4,9 +4,8 @@ require 'rails_helper'
 
 RSpec.describe ExchangeRate, type: :model do
   describe 'exchange validator' do
-
     context 'when params are valid'  do
-      it 'should pass validation' do
+      it 'passes validation' do
         exchange = described_class.new(
           source: Currency.new(code: 'CZK'),
           destination: Currency.new(code: 'USD'),

@@ -14,7 +14,7 @@ RSpec.describe Logging::LoggerWrapper do
   end
 
   describe 'logging' do
-    it 'should log in the specified severity level' do
+    it 'logs in the specified severity level' do
       described_class.info('test message')
       described_class.debug('test message')
       described_class.warn('test message')
@@ -25,37 +25,34 @@ RSpec.describe Logging::LoggerWrapper do
       expect(mock_logger).to have_received(:error).with('test message').once
     end
 
-    it 'should log message with context' do
+    it 'logs message with context' do
       described_class.info('test message', key: 'value')
       expect(mock_logger).to have_received(:info).with('test message | key=value').once
     end
 
 
-    it 'should log only context when no message is provided' do
+    it 'logs only context when no message is provided' do
       described_class.info(key: 'value')
       described_class.info(nil, key: 'value')
       described_class.info('', key: 'value')
 
       expect(mock_logger).to have_received(:info).with('key=value').exactly(3).times
     end
-
   end
 
   describe 'formatting' do
-
     context 'when the context has a hash value' do
-      it 'should format it into json string' do
+      it 'formats it into json string' do
         described_class.info('test', data: { key: 'value', count: 42 })
         expect(mock_logger).to have_received(:info).with('test | data={"key":"value","count":42}')
       end
     end
 
     context 'when the context has an array value' do
-      it 'should format the elements into a string that is joined with ,' do
-        described_class.info('test', data: [1,2,3])
+      it 'formats the elements into a string that is joined with ,' do
+        described_class.info('test', data: [ 1, 2, 3 ])
         expect(mock_logger).to have_received(:info).with('test | data=1,2,3')
       end
     end
   end
-
 end

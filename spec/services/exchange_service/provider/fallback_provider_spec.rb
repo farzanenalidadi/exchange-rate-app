@@ -11,6 +11,5 @@ RSpec.describe ExchangeService::Provider::FallbackProvider do
     it 'returns a hash' do
       expect(result).to eq(ExchangeService::Provider::BaseProvider::FALLBACK_RESPONSE)
     end
-
   end
 end
