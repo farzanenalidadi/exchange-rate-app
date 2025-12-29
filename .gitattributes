@@ -5,3 +5,8 @@
 vendor/* linguist-vendored
 config/credentials/*.yml.enc diff=rails_credentials
 config/credentials.yml.enc diff=rails_credentials
+
+# Exclude coverage and generated files from language statistics
+coverage/** linguist-generated
+swagger/** linguist-documentation
+*.erb linguist-language=Ruby
